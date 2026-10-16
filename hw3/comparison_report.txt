@@ -1,0 +1,32 @@
+HW3 Comparison Report
+
+I tested FCFS, SJF, Round Robin, Priority and MLFQ.
+
+Sample Workload:
+
+Algo      Avg Wait   Avg Turn   Avg Resp
+FCFS      7.5        12.25      7.5
+SJF       4.5        9.25       4.5
+RR        8.5        13.25      5.0
+Priority  9.0        13.75      9.0
+MLFQ      8.5        13.25      5.0
+
+My Workload:
+
+Algo      Avg Wait   Avg Turn   Avg Resp
+FCFS      5.6        9.6        5.6
+SJF       3.6        7.6        3.6
+RR        7.0        11.0       4.2
+Priority  5.2        9.2        5.2
+MLFQ      7.0        11.0       4.2
+
+SJF was the best for waiting time in both test.
+RR and MLFQ got the same results.
+Priority did better in my workload then the sample.
+
+For RR I used 4 for the quantum.
+For priority, lower number means higher priority and aging happen every 5 time.
+
+MLFQ got 3 queues with 4, 8, and 16 time.
+If a process dont finish, it goes down a queue.
+Every 50 time the waiting process go back to the top.
