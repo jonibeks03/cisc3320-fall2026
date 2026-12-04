@@ -1,0 +1,37 @@
+HW5 - Memory Allocation Comparison
+
+Purpose:
+The goal was to compare first-fit, best-fit and
+worst-fit using the same workload from Lecture 10.
+Each policy used a pool of 1000 bytes.
+
+Results:
+
+Policy    Used  Free  Holes  Largest  Frag
+First     730   270   2      250      7.41%
+Best      730   270   2      250      7.41%
+Worst     730   270   2      200      25.93%
+
+Fragmentation Formula:
+(1 - largest hole / total free memory) * 100
+
+If no memory is free, fragmentation is set to 0%.
+
+Observations:
+First-fit and best-fit produced the same results.
+Worst-fit resulted in higher fragmentation.
+
+All 3 policies failed to allocate G because
+none of the available holes could fit 260 bytes,
+even though 270 bytes were free.
+
+Testing:
+Exact fit, coalescing, duplicate names, invalid
+sizes, unknown names and double frees were tested.
+All tests passed.
+
+Conclusion:
+First-fit and best-fit had lower fragmentation
+for this workload. All three policies worked as
+expected and matched the lecture results.
+
