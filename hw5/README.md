@@ -1,72 +1,53 @@
-HW5 - Memory Allocator Simulator
+HW5 – Memory Allocator simulator
 
-How to Run
+Execution:
+Execute the program by typing:
+python3 allocator.py
+The default size of memory is 1000 bytes.
+To alter the size of memory type:
+python3 allocator.py --size 2000
 
-- Run the program using:
+Commands:
+- alloc A 200 – allocate 200 bytes to block A.
+- free A – free block A.
+- policy first – set the policy to first-fit.
+- policy best – set the policy to best-fit.
+- policy worst – set the policy to worst-fit.
+- stats – print memory statistics.
+- map – print a visualisation of memory.
+- exit – exit the program.
 
-  python3 allocator.py
+Data Structures:
+- Free areas of memory are held in a list.
+- Allocated blocks are contained in a dictionary.
+- Each block has an address and a size.
+- A set holds freed block names so that double frees can be identified.
 
-- The default memory pool size is 1000 bytes.
-- To change the pool size, use:
+Policies:
+- First-fit identifies the first suitable free area.
+- Best-fit identifies the smallest suitable free area.
+- Worst-fit identifies the biggest suitable free area.
+- Within the free list, areas of memory are ordered according to their starting address.
+- Should two areas be the same size then the area with the smaller address is chosen.
 
-  python3 allocator.py --size 2000
+Splitting and Coalescing:
+- Should the allocated block not fully utilise the chosen free area then the leftover section of memory forms a new free area.
+- Addresses are analysed to identify adjacent free areas.
+- Should there be free areas both before and after a freed block, these areas and the freed block are combined to form one block.
 
-Available Commands
+Edge Cases:
+- Perfectly sized allocations result in the corresponding free area being completely removed.
+- Requests of 0, negative or too large a size are disallowed.
+- duplicate names, undefined names, and double frees generate an error message.
+- Unsuccessful allocation or free operations do not modify memory.
 
-- alloc A 200  - Allocate 200 bytes to block A.
-- free A       - Free block A.
-- policy first - Switch to first-fit.
-- policy best  - Switch to best-fit.
-- policy worst - Switch to worst-fit.
-- stats        - Display memory statistics.
-- map          - Display the memory layout.
-- exit         - Close the program.
+Invaraiant Checks:
+These verify that there is no overlap between memory blocks.
+Memory blocks must be positively sized.
+All memory blocks must lie within the memory pool.
+At all times, the sum of used and free memory should match the original memory size.
 
-Data Structures
-
-- A list stores free memory holes.
-- A dictionary stores allocated blocks.
-- Each block contains a starting address and size.
-- A set tracks freed names to detect double frees.
-
-Allocation Policies
-
-- First-fit selects the first hole with enough space.
-- Best-fit selects the smallest hole that fits.
-- Worst-fit selects the largest hole that fits.
-- The free list is sorted by starting address.
-- If two holes have the same size, the one with
-  the lower address is selected.
-
-Splitting and Coalescing
-
-- When an allocation is smaller than the selected
-  hole, the remaining space becomes a free hole.
-- Starting and ending addresses are compared to
-  find neighboring free blocks.
-- If a freed block has free holes on both sides,
-  all three blocks are merged into one.
-
-Edge Cases
-
-- An exact-fit allocation removes the entire hole.
-- Zero, negative and oversized requests are rejected.
-- Duplicate names, unknown names and double frees
-  return an error.
-- Failed requests leave the memory pool unchanged.
-
-Invariant Checks
-
-- Assertions ensure that memory blocks do not overlap.
-- Every block must have a positive size.
-- All blocks must remain within the memory pool.
-- Used memory plus free memory must always equal
-  the original pool size.
-
-Fragmentation
-
-- External fragmentation is calculated using:
-
-  (1 - largest hole / total free memory) * 100
-
-- If no free memory remains, fragmentation is 0%.
+Fragmentation:
+External fragmentation is given by:
+(1 - (largest free area / total free memory)) * 100
+Should there be no free memory then the level of fragmentation is 0%.
